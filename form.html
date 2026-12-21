@@ -193,6 +193,10 @@
                 </div>
 
                 <div id="tracer-container" style="display: none;"> 
+                    <label for="week-start"> Start Date </label>
+                    <input type="date" id="week-start">
+                    <label for="week-end"> End Date </label>
+                    <input type="date" id="week-end">
                     <button type="button" class="weekly-btn" onclick="downloadWeekly()"> Download Weekly </button><br><br>
                     <table id="tracerTable">
                         <thead>
@@ -520,7 +524,68 @@
 
         // function to download tracer table for the week
         function downloadWeekly() {
+            const table = document.getElementById("tracerTable");
+            const startVal = document.getElementById("week-start").value;
+            const endVal = document.getElementById("week-end").value;
 
+            // setting up start and end date
+            // alert if one or no date is selected
+            if(!startVal || !endVal) {
+                alert("PLEASE SELECT BOTH START AND END DATE");
+                return;
+            }
+
+            // parse time to avoid utc time shifts
+            const [sYear, sMonth, sDay] = startVal.split("-").map(Number);
+            const [eYear, eMonth, eDay] = endVal.split("-").map(Number);
+            const startDate = new Date(sYear, sMonth - 1, sDay);
+            const endDate = new Date(eYear, eMonth - 1, eDay);
+
+            if(startDate > endDate) {
+                alert("START DATE CANNOT BE AFTER END DATE");
+                return;
+            }
+
+            // formatting dates
+            const formattedStart = `${String(sMonth).padStart(2, "0")}/${String(sDay).padStart(2, "0")}/${sYear}`;
+            const formattedEnd = `${String(eMonth).padStart(2, "0")}/${String(eDay).padStart(2, "0")}/${eYear}`;
+
+            // cloned table
+            const clonedTable = table.cloneNode(true);
+            const tbodyrows = clonedTable.querySelectorAll("tbody tr");
+            const dateColumnIndex = 0; // first col is the date
+            let matchCount = 0;
+
+            tbodyrows.forEach(row => {
+                const cell = row.cells[dateColumnIndex];
+                const cellText = cell ? cell.textContent.trim() : "";
+                const parts = cellText.split("/");
+
+                if(parts.length !== 3) {
+                    row.remove();
+                    return;
+                }
+
+                const [cMonth, cDay, cYear] = parts.map(Number);
+                const rowDate = new Date(cYear, cMonth - 1, cDay);
+                
+                if(rowDate < startDate || rowDate > endDate) {
+                    row.remove();
+                } else {
+                    matchCount++;
+                }
+            });
+
+            // alert if there are no rows that match the week input range
+            if(matchCount === 0) {
+                alert(`NO RECORDS FOUND BETWEEN ${formattedStart} AND ${formattedEnd}`);
+                return;
+            }
+
+            // saved cloned table as excel file
+            const workbook = XLSX.utils.table_to_book(clonedTable, {sheet: "Weekly_Report", raw: true});
+            const filename = `DOCUMENTATION RECEIVED FROM TRACERS FOR WEEK OF ${formattedStart} THROUGH ${formattedEnd}.xlsx`;
+            XLSX.writeFile(workbook, filename);
         }
 
         // collects current page data and saves to local storage
