@@ -141,7 +141,7 @@
                     <textarea id="comment" rows="5" cols="75" placeholder=" " required></textarea><br><br>
 
                     <!--adds input data to table-->
-                    <button type="submit" class="record-btn no-print" onclick="recordMasterData()"> Record </button> 
+                    <button type="submit" class="record-btn no-print"> Record </button> 
                     <!--downloads the form as a pdf + adds cover page-->
                     <button type="button" class="download-btn no-print" onclick="downloadPDF()"> Download as PDF </button> 
                     <!--clears current data on form except for date-->
@@ -160,7 +160,7 @@
                     <textarea id="docsrec" rows="5" cols="75" placeholder=" "></textarea><br><br>
 
                     <!--adds input data to tracer table-->
-                    <button type="submit" class="record-tracer-btn" onclick="recordTracerData()"> Record Tracer </button>
+                    <button type="submit" class="record-tracer-btn"> Record Tracer </button>
                 </form>
             </div>
 
@@ -275,6 +275,7 @@
             // get standard inputs
             // re-formatting date
             const rawDate = document.getElementById("current-date").value;
+            let formattedDate = "";
             if(rawDate) {
                 const [year, month, day] = rawDate.split("-");
                 formattedDate = `${month}/${day}/${year}`;
@@ -330,6 +331,8 @@
                 const cell = row.insertCell();
                 cell.textContent = text;
             });
+
+            saveData();
         }
 
         // function for record data to add input data to tracer table
@@ -339,6 +342,7 @@
             // get standard inputs
             // re-formatting date
             const rawDate = document.getElementById("current-date").value;
+            let formattedDate = "";
             if(rawDate) {
                 const [year, month, day] = rawDate.split("-");
                 formattedDate = `${month}/${day}/${year}`;
@@ -393,6 +397,8 @@
                 const cell = row.insertCell();
                 cell.textContent = text;
             });
+
+            saveData();
         }
 
         // function to download form as pdf
@@ -418,7 +424,7 @@
                 const rows = og.rows || 3;
                 const cols = og.cols || 50;
                 div.style.width = (og.offsetWidth || cols * 8) + "px";
-                div.style.minheight = (og.offsetHeight || rows * 18) + "px";
+                div.style.minHeight = (og.offsetHeight || rows * 18) + "px";
                 div.style.border = "1px solid #767676";
                 div.style.padding = "4px 6px";
                 div.style.fontFamily = "Arial, sans-serif";
@@ -590,16 +596,46 @@
 
         // collects current page data and saves to local storage
         function saveData() {
+            const getRows = (selector) => {
+                return Array.from(document.querySelectorAll(`${selector} tbody tr`)).map(row => 
+                    Array.from(row.cells).map(cell => cell.textContent)
+                );
+            };
+
+            const data = {
+                masterlist: getRows("#masterlistTable"),
+                tracer: getRows("#tracerTable")
+            };
+
+            localStorage.setItem("hudReferralData", JSON.stringify(data));
         }
 
         // reads page data and rebuilds on page load
         function loadData() {
+            const savedData = localStorage.getItem("hudReferralData");
+            if(!savedData) return;
 
+            const data = JSON.parse(savedData);
+            const populateTable = (selector, rows) => {
+                const tbody = document.querySelector(`${selector} tbody`);
+
+                tbody.innerHTML = "";
+                (rows || []).forEach(rowData => {
+                    const row = tbody.insertRow();
+                    rowData.forEach(text => {
+                        const cell = row.insertCell();
+                        cell.textContent = text;
+                    });
+                });
+            };
+
+            populateTable("#masterlistTable", data.masterlist);
+            populateTable("#tracerTable", data.tracer);
         }
 
-        // button event listeners
+        // event listeners
         document.getElementById("referralForm").addEventListener("submit", recordMasterData);
         document.getElementById("tracerForm").addEventListener("submit", recordTracerData);
-        document.getElementById("reset-btn").addEventListener("click", resetForm);
+        window.addEventListener("DOMContentLoaded", loadData);
     </script>
 </html>
