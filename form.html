@@ -1,0 +1,364 @@
+<html>
+    <head>
+        <title> HUD Referral Form </title>
+        <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js"></script>
+        <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+        <link rel="stylesheet" href="form.css"> 
+    </head> 
+
+    <body>
+        <!--USER INPUT FORM-->
+        <div class="form-container">
+            <div id="pdf-content">
+                <h3> MCL Allianace,<br>LLC Single Family Insurance Operations Division Support Service Center<br>Referral Form </h3>
+                <form id="referralForm">
+                    <label for="date"> Date </label>
+                    <!--set to current date-->
+                    <input type="date" id="current-date"><br>
+                    <label for="fhacase"> FHA Case </label>
+                    <input type="text" id="fhacase" name="fhacase" maxlength="11" placeholder="Enter FHA Case No." required>
+                    <span class="required-star"> * </span>
+
+                    <!--IN AND OUT BOUND-->
+                    <span class="no-print"> 
+                        <label for="inoutbound"> In/Out-Bound </label>
+                        <input type="checkbox" id="bound" name="inbound">
+                        <label for="bound"> In-Bound </label> 
+                        <input type="checkbox" id="bound" name="outbound">
+                        <label for="bound"> Out-Bound </label><br><br>
+                    </span>
+
+                    <!--CHECKBOX TABLE-->
+                    <table> 
+                        <thead>
+                            <tr>
+                                <th> </th>
+                                <th> Disbursement </th>
+                                <th> </th>
+                                <th> Customer Service </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="1"></td>
+                                <td> D1 - Partial Payment </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="1"></td>
+                                <td> CS1 - Questionable Property with Docs Attached </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="2"></td>
+                                <td> D2 - Data Entry Suspension </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="2"></td>
+                                <td> CS2 - Refund Calculation Sheet </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="3"></td>
+                                <td> D3 - Process Date/Over 120 Days </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="3"></td>
+                                <td> CS3 - No 27050-B Received 
+                                    <select name="delivery-method" class="row-dropdown"> 
+                                        <option value=""> Select Method </option>
+                                        <option value="email"> Email </option>
+                                        <option value="usps"> USPS </option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="4"></td>
+                                <td> D4 - Additional Documents Reviewed </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="4"></td>
+                                <td> CS4 -  Wrong Payee Before (4/91) </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="5"></td>
+                                <td> D5 - Check Returned (Pending) </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="5"></td>
+                                <td> CS5 - Archive Case </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="6"></td>
+                                <td> D6 - Check Reissue Requested </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="6"></td>
+                                <td> CS6 - New Mail Address </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="7"></td>
+                                <td> D7 - Possible Wrong Payee </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="7"></td>
+                                <td> CS7 - Home Owner fact Sheet </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="8"></td>
+                                <td> D8 - Check Tracer Required </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="8"></td>
+                                <td> CS8 - Voluntary Termination </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="9"></td>
+                                <td> D9 - Copy of Cancelled Check </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="9"></td>
+                                <td> CS9 - Request Claim Package </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="10"></td>
+                                <td> D10 - Request Certifier to Call </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="10"></td>
+                                <td> CS10 - Terminated in Error </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="11"></td>
+                                <td> D11 - Case Reject Table </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="11"></td>
+                                <td> CS11 - Translation </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="12"></td>
+                                <td> D12 - Part B and Proof </td>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="12"></td>
+                                <td> CS12 - Other </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-checkbox" name="items" value="13"></td>
+                                <td> D13 - Refund Refused </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <label for="cname" class="required"> Claimant's Name </label><br>
+                    <textarea id="cname" rows="3" cols="50" placeholder="Enter Claimant's Name" required></textarea><br><br>
+                    <label for="address" class="required"> Mailing Address </label><br>
+                    <textarea id="address" rows="3" cols="50" placeholder="Enter Mailing Address" required></textarea><br><br>
+                    <label for="cphone" class="required"> Telephone No. </label><br>
+                    <input type="tel" id="cphone" name="cphone" 
+                        placeholder="If Telephone No. is not given or invalid, provide reason"
+                        style="width: 350px"
+                        maxlength="14" required><br><br>
+                    <label for="email"> Email Address </label><br>
+                    <input type="text" id="email" name="email" placeholder="Enter email address or N/A" style="width: 350px" required><br><br> 
+                    <label for="repname" class="required"> SSC Rep Name </label><br>
+                    <input type="text" id="repname" name="repname" placeholder="Enter SSC Rep Name" required><br><br>
+                    <label for="comment" class="required"> Comments </label><br>
+                    <textarea id="comment" rows="5" cols="75" placeholder=" " required></textarea><br><br>
+
+                    <!--adds input data to table-->
+                    <button type="submit" class="record-btn no-print" onclick="recordData()"> Record </button> 
+                    <!--downloads the form as a pdf + adds cover page-->
+                    <button type="button" class="download-btn no-print" onclick="downloadPDF()"> Download as PDF </button> 
+                    <!--clears current data on form except for date-->
+                    <button type="button" class="reset-btn no-print" onclick="resetForm()"> Reset </button> 
+                </form>
+            </div>
+
+            <!--DISPLAY TABLE MASTERLIST-->
+            <div class="mastertable-container"> 
+                <button type="button" class="daily-btn" onclick="downloadDaily()"> Download Daily </button><br><br>
+                <table id="masterlistTable">
+                    <thead>
+                        <tr>
+                            <th> Date </th>
+                            <th> Code </th>
+                            <th> FHA Case </th>
+                            <th> Claimant's Name </th>
+                            <th> Mailing Address </th>
+                            <th> Telephone No. </th>
+                            <th> Email Address </th>
+                            <th> Comments </th>
+                            <th> In/Out-Bound </th>
+                            <th> Status </th>
+                        </tr>
+                    </thead>
+                    <tbody> 
+                        <!--new dynamic rows added based on input-->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </body>
+
+    <script>
+        // initialize event listeners
+        // set to today's date
+        document.getElementById("current-date").valueAsDate = new Date();
+        // autoformatting phone format after the user is finished typing
+        const phoneInput = document.getElementById("cphone");
+        phoneInput.addEventListener("input", function (e) {
+            // removes all non-digit characters
+            let digits = e.target.value.replace(/\D/g, "");
+            digits = digits.substring(0, 10);
+
+            // apply formatting based on length
+            if(digits.length === 0) {
+                e.target.value = "";
+            } else if(digits.length <= 3) {
+                e.target.value = `(${digits})`;
+            } else if(digits.length <= 6) {
+                e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+            } else {
+                e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+            }
+        });
+
+        // function for record button to add input data to masterlist table
+        function recordData(event) {
+            event.preventDefault(); // prevent page reload
+
+            // get standard inputs
+            const date = document.getElementById("current-date").value;
+            const fhaCase = document.getElementById("fhacase").value;
+            const cname = document.getElementById("cname").value;
+            const address = document.getElementById("address").value;
+            const cphone = document.getElementById("cphone").value;
+            const email = document.getElementById("email").value;
+            const comment = document.getElementById("comment").value;
+
+            // get checked code
+            const selectedCode = [];
+            document.querySelectorAll(".row-checkbox:checked").forEach(checkbox => {
+                const labelText = checkbox.parentElement.nextElementSibling;
+                let code = labelText.firstChild.textContent.trim();
+
+                // if cs3 code is selected, append chosen dropdown selection
+                if(code.startsWith("CS3")) {
+                    const method = labelText.querySelector("select").value;
+                    if(method) code += ` ${method.toUpperCase()}`;
+                }
+
+                selectedCode.push(code);
+            });
+
+            // get in/out bound selection
+            const inbound = document.querySelector('input[name="inbound"]').checked;
+            const outbound = document.querySelector('input[name="outbound"]').checked;
+            const boundList = [];
+
+            if(inbound) boundList.push("In-Bound");
+            if(outbound) boundList.push("Out-Bound");
+
+            // create table row and populate cells
+            const tableBody = document.querySelector("#masterlistTable tbody");
+            const row = tableBody.insertRow();
+            const rowData = [
+                date,
+                selectedCode.join(", "),
+                fhaCase,
+                cname,
+                address,
+                cphone,
+                email,
+                comment,
+                boundList.join(", "),
+                " "
+            ];
+
+            rowData.forEach(text => {
+                const cell = row.insertCell();
+                cell.textContent = text;
+            });
+        }
+
+        // function to download form as pdf
+        function downloadPDF() {
+            const formElement = document.getElementById("pdf-content");
+
+            // clone form to get dropdown and textareas to show
+            const clonedForm = formElement.cloneNode(true);
+
+            // hide buttons and in/out bound
+            clonedForm.querySelectorAll(".no-print").forEach(hide => {
+                hide.style.display = "none";
+            });
+
+            const ogTextarea = formElement.querySelectorAll("textarea");
+            const cloneTextarea = clonedForm.querySelectorAll("textarea");
+            ogTextarea.forEach((og, index) => {
+                const div = document.createElement("div");
+                div.textContent = og.value;
+                div.style.whiteSpace = "pre-wrap";
+                div.style.wordBreak = "break-word";
+
+                const rows = og.rows || 3;
+                const cols = og.cols || 50;
+                div.style.width = (og.offsetWidth || cols * 8) + "px";
+                div.style.minheight = (og.offsetHeight || rows * 18) + "px";
+                div.style.border = "1px solid #767676";
+                div.style.padding = "4px 6px";
+                div.style.fontFamily = "Arial, sans-serif";
+                div.style.fontSize = "13.33px"; 
+                div.style.backgroundColor = "#ffffff";
+                div.style.boxSizing = "border-box";
+
+                cloneTextarea[index].replaceWith(div);
+            });
+
+            const ogDropdown = formElement.querySelectorAll("select");
+            const cloneDropdown = clonedForm.querySelectorAll("select");
+            ogDropdown.forEach((og, index) => {
+                cloneDropdown[index].selectedIndex = og.selectedIndex;
+                
+                if(cloneDropdown[index].options[og.selectedIndex]) {
+                    cloneDropdown[index].options[og.selectedIndex].setAttribute("selected", "selected");
+                }
+            });
+
+            // adding cover page
+            const pdfWrapper = document.createElement("div");
+            const coverPage = document.createElement("div");
+            coverPage.innerHTML = `<img src="HUD_Cover_Page.jpg" style="width: 100%; height: auto; display: block;"/>`;
+            const pageBreak = document.createElement("div");
+            pageBreak.className = "html2pdf__page-break";
+
+            pdfWrapper.appendChild(coverPage);
+            pdfWrapper.appendChild(pageBreak);
+            pdfWrapper.appendChild(clonedForm);
+
+            // pdf set up
+            const options = {
+                margin: 0.4,
+                filename: "CASENO_NAME.pdf",
+                image: {type: "jpeg", quality: 0.98},
+                html2canvas: {scale: 2, useCORS: true},
+                jsPDF: {unit: "in", format: "letter", orientation: "portrait"},
+                pagebreak: {mode: ["css", "legacy"]}
+            };
+
+            // generate pdf
+            html2pdf().set(options).from(pdfWrapper).save();
+        }
+
+        // function to reset the form
+        function resetForm() {
+            const form = document.getElementById("referralForm");
+            const keepID = ["current-date", "repname"];
+            const savedValues = {};
+
+            keepID.forEach(id => {savedValues[id] = document.getElementById(id).value;});
+            form.reset();
+            keepID.forEach(id => {document.getElementById(id).value = savedValues[id];});
+        }
+
+        // function to download table by current date as excel file
+        // NEED TO FIX SO THAT IT ONLY DOWNLOADS THE CURRENT DATE 
+        function downloadDaily() {
+            const table = document.getElementById("masterlistTable");
+            const workbook = XLSX.utils.table_to_book(table, {sheet: "Daily_Report", raw: true});
+            const today = new Date().toISOString().split("T")[0];
+            const filename = "DAILY_REPORT.xlsx";
+
+            XLSX.writeFile(workbook, filename);
+        }
+
+        // collects current page data and saves to local storage
+        function saveData() {
+
+        }
+
+        // reads page data and rebuilds on page load
+        function loadData() {
+
+        }
+
+        // button event listeners
+        document.getElementById("referralForm").addEventListener("submit", recordData);
+        document.getElementById("reset-btn").addEventListener("click", resetForm);
+    </script>
+</html>

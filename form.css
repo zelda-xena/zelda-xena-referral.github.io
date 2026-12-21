@@ -1,0 +1,58 @@
+h3 {
+    text-align: center;
+    text-decoration: underline;
+}
+
+label.required::after {
+    content: " *";
+    color: red;
+}
+
+label.required:has(+ br + input:not(:placeholder-shown))::after,
+label.required:has(+ br + textarea:not(:placeholder-shown))::after {
+    content: "";
+}
+
+.required-star {
+    color: red;
+}
+
+input:valid + .required-star {
+    display: none;
+}
+
+label {
+    font-weight: bold;
+}
+
+.form-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+form {
+    flex-shrink: 0;
+}
+
+.mastertable-container {
+    flex: 1;
+    overflow-x: auto;
+}
+
+#masterlistTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#masterlistTable th, #masterlistTable td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td:has(.row-checkbox:checked) + td {
+    color: red;
+    font-weight: bold;
+}
