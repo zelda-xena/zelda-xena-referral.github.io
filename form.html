@@ -524,7 +524,7 @@
 
             // saved cloned table as excel file
             const workbook = XLSX.utils.table_to_book(clonedTable, {sheet: "Daily_Report", raw: true});
-            const filename = `DAILY_REPORT_${today}`;
+            const filename = `DAILY_REPORT_${today}.xlsx`;
             XLSX.writeFile(workbook, filename);
         }
 
