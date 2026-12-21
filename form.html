@@ -150,27 +150,56 @@
             </div>
 
             <!--DISPLAY TABLE MASTERLIST-->
-            <div class="mastertable-container"> 
-                <button type="button" class="daily-btn" onclick="downloadDaily()"> Download Daily </button><br><br>
-                <table id="masterlistTable">
-                    <thead>
-                        <tr>
-                            <th> Date </th>
-                            <th> Code </th>
-                            <th> FHA Case </th>
-                            <th> Claimant's Name </th>
-                            <th> Mailing Address </th>
-                            <th> Telephone No. </th>
-                            <th> Email Address </th>
-                            <th> Comments </th>
-                            <th> In/Out-Bound </th>
-                            <th> Status </th>
-                        </tr>
-                    </thead>
-                    <tbody> 
-                        <!--new dynamic rows added based on input-->
-                    </tbody>
-                </table>
+            <div class="tables-container"> 
+                <button type="button" class="masterlist-btn" onclick="switchTable('masterlist')"> Masterlist </button>
+                <button type="button" class="tracer-btn" onclick="switchTable('tracer')"> Tracer </button><br><br> 
+
+                <div id="mastertable-container"> 
+                    <button type="button" class="daily-btn" onclick="downloadDaily()"> Download Daily </button><br><br>
+                    <table id="masterlistTable">
+                        <thead>
+                            <tr>
+                                <th> Date </th>
+                                <th> Code </th>
+                                <th> FHA Case </th>
+                                <th> Claimant's Name </th>
+                                <th> Mailing Address </th>
+                                <th> Telephone No. </th>
+                                <th> Email Address </th>
+                                <th> Comments </th>
+                                <th> In/Out-Bound </th>
+                                <th> Status </th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            <!--new dynamic rows added based on input-->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="tracer-container" style="display: none;"> 
+                    <button type="button" class="weekly-btn" onclick="downloadWeekly()"> Download Weekly </button><br><br>
+                    <table id="tracerTable">
+                        <thead>
+                            <tr>
+                                <th> Date </th>
+                                <th> Code </th>
+                                <th> FHA Case </th>
+                                <th> Claimant's Name </th>
+                                <th> Mailing Address </th>
+                                <th> Telephone No. </th>
+                                <th> Email Address </th>
+                                <th> Comments </th>
+                                <th> Tracer Name & Telephone No. </th>
+                                <th> Types of Docs Received </th>
+                                <th> Status </th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            <!--new dynamic rows added based on input-->
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </body>
@@ -198,12 +227,38 @@
             }
         });
 
+        // function to switch between masterlist and tracer table using buttons
+        function switchTable(view) {
+            const masterlistContainer = document.getElementById("mastertable-container");
+            const tracerContainer = document.getElementById("tracer-container");
+            const masterlistBtn = document.querySelector(".masterlist-btn")
+            const tracerBtn = document.querySelector(".tracer-btn");
+
+            if(view === "masterlist") {
+                masterlistContainer.style.display = "block";
+                tracerContainer.style.display = "none";
+                masterlistBtn.classList.add("active");
+                tracerBtn.classList.remove("active");
+            } else if(view === "tracer") {
+                masterlistContainer.style.display = "none";
+                tracerContainer.style.display = "block";
+                tracerBtn.classList.add("active");
+                masterlistBtn.classList.remove("active");
+            }
+        }
+
         // function for record button to add input data to masterlist table
         function recordData(event) {
             event.preventDefault(); // prevent page reload
 
             // get standard inputs
-            const date = document.getElementById("current-date").value;
+            // re-formatting date
+            const rawDate = document.getElementById("current-date").value;
+            if(rawDate) {
+                const [year, month, day] = rawDate.split("-");
+                formattedDate = `${month}/${day}/${year}`;
+            }
+
             const fhaCase = document.getElementById("fhacase").value;
             const cname = document.getElementById("cname").value;
             const address = document.getElementById("address").value;
@@ -238,7 +293,7 @@
             const tableBody = document.querySelector("#masterlistTable tbody");
             const row = tableBody.insertRow();
             const rowData = [
-                date,
+                formattedDate,
                 selectedCode.join(", "),
                 fhaCase,
                 cname,
@@ -336,20 +391,54 @@
             keepID.forEach(id => {document.getElementById(id).value = savedValues[id];});
         }
 
-        // function to download table by current date as excel file
-        // NEED TO FIX SO THAT IT ONLY DOWNLOADS THE CURRENT DATE 
+        // function to download table by current date as excel file 
         function downloadDaily() {
             const table = document.getElementById("masterlistTable");
-            const workbook = XLSX.utils.table_to_book(table, {sheet: "Daily_Report", raw: true});
-            const today = new Date().toISOString().split("T")[0];
-            const filename = "DAILY_REPORT.xlsx";
 
+            // get local date
+            const current = new Date();
+            const mm = String(current.getMonth() + 1).padStart(2, "0");
+            const dd = String(current.getDate()).padStart(2, "0");
+            const yyyy = current.getFullYear();
+            const today = `${mm}/${dd}/${yyyy}`;
+
+            // cloned table
+            const clonedTable = table.cloneNode(true);
+            const tbodyrows = clonedTable.querySelectorAll("tbody tr");
+            const dateColumnIndex = 0; // first col is the date
+            let matchCount = 0;
+
+            tbodyrows.forEach(row => {
+                const cell = row.cells[dateColumnIndex];
+                const cellText = cell ? cell.textContent.trim() : "";
+
+                // remove rows that do not match today's date
+                if(cellText !== today) {
+                    row.remove();
+                } else {
+                    matchCount++;
+                }
+            });
+
+            // alert if there are no rows that match today's date
+            if(matchCount === 0) {
+                alert(`NO RECORDS FOUND FOR ${today}`);
+                return;
+            }
+
+            // saved cloned table as excel file
+            const workbook = XLSX.utils.table_to_book(clonedTable, {sheet: "Daily_Report", raw: true});
+            const filename = "DAILY_REPORT.xlsx";
             XLSX.writeFile(workbook, filename);
+        }
+
+        // function to download tracer table for the week
+        function downloadWeekly() {
+
         }
 
         // collects current page data and saves to local storage
         function saveData() {
-
         }
 
         // reads page data and rebuilds on page load

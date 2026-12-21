@@ -35,17 +35,17 @@ form {
     flex-shrink: 0;
 }
 
-.mastertable-container {
+.tables-container {
     flex: 1;
     overflow-x: auto;
 }
 
-#masterlistTable {
+#masterlistTable, #tracerTable {
     width: 100%;
     border-collapse: collapse;
 }
 
-#masterlistTable th, #masterlistTable td {
+#masterlistTable th, #masterlistTable td, #tracerTable th, #tracerTable td {
     border: 1px solid #ccc;
     padding: 6px 8px;
     text-align: left;
