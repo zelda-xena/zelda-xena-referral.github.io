@@ -26,18 +26,27 @@ label {
 }
 
 .form-container {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: start;
     gap: 25px;
 }
 
-form {
-    flex-shrink: 0;
+#pdf-content {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.tracerform-container {
+    grid-column: 1;
+    grid-row: 2;
 }
 
 .tables-container {
-    flex: 1;
+    grid-column: 2;
+    grid-row: 1 / span 2;
     overflow-x: auto;
+    min-width: 0;
 }
 
 #masterlistTable, #tracerTable {

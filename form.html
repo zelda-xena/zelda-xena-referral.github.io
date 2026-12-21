@@ -141,7 +141,7 @@
                     <textarea id="comment" rows="5" cols="75" placeholder=" " required></textarea><br><br>
 
                     <!--adds input data to table-->
-                    <button type="submit" class="record-btn no-print" onclick="recordData()"> Record </button> 
+                    <button type="submit" class="record-btn no-print" onclick="recordMasterData()"> Record </button> 
                     <!--downloads the form as a pdf + adds cover page-->
                     <button type="button" class="download-btn no-print" onclick="downloadPDF()"> Download as PDF </button> 
                     <!--clears current data on form except for date-->
@@ -149,7 +149,22 @@
                 </form>
             </div>
 
-            <!--DISPLAY TABLE MASTERLIST-->
+            <!--TRACER FORM-->
+            <div class="tracerform-container"> 
+                <form id="tracerForm">
+                    <label for="tname"> Tracer Name </label>
+                    <input type="text" id="tname" name="tname" placeholder="Enter Tracer Name" style="width: 350px"><br><br>
+                    <label for="tphone"> Tracer Telephone No. </label>
+                    <input type="text" id="tphone" name="tphone" placeholder="Enter Tracer Telephone No." style="width: 350px;"><br><br>
+                    <label> Types of Docs Received </label><br>
+                    <textarea id="docsrec" rows="5" cols="75" placeholder=" "></textarea><br><br>
+
+                    <!--adds input data to tracer table-->
+                    <button type="submit" class="record-tracer-btn" onclick="recordTracerData()"> Record Tracer </button>
+                </form>
+            </div>
+
+            <!--DISPLAY TABLES-->
             <div class="tables-container"> 
                 <button type="button" class="masterlist-btn" onclick="switchTable('masterlist')"> Masterlist </button>
                 <button type="button" class="tracer-btn" onclick="switchTable('tracer')"> Tracer </button><br><br> 
@@ -209,22 +224,24 @@
         // set to today's date
         document.getElementById("current-date").valueAsDate = new Date();
         // autoformatting phone format after the user is finished typing
-        const phoneInput = document.getElementById("cphone");
-        phoneInput.addEventListener("input", function (e) {
-            // removes all non-digit characters
-            let digits = e.target.value.replace(/\D/g, "");
-            digits = digits.substring(0, 10);
+        const phoneInputs = document.querySelectorAll("#cphone, #tphone");
+        phoneInputs.forEach(input => {
+                input.addEventListener("input", function (e) {
+                // removes all non-digit characters
+                let digits = e.target.value.replace(/\D/g, "");
+                digits = digits.substring(0, 10);
 
-            // apply formatting based on length
-            if(digits.length === 0) {
-                e.target.value = "";
-            } else if(digits.length <= 3) {
-                e.target.value = `(${digits})`;
-            } else if(digits.length <= 6) {
-                e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
-            } else {
-                e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
-            }
+                // apply formatting based on length
+                if(digits.length === 0) {
+                    e.target.value = "";
+                } else if(digits.length <= 3) {
+                    e.target.value = `(${digits})`;
+                } else if(digits.length <= 6) {
+                    e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+                } else {
+                    e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+                }
+            });
         });
 
         // function to switch between masterlist and tracer table using buttons
@@ -248,7 +265,7 @@
         }
 
         // function for record button to add input data to masterlist table
-        function recordData(event) {
+        function recordMasterData(event) {
             event.preventDefault(); // prevent page reload
 
             // get standard inputs
@@ -302,6 +319,69 @@
                 email,
                 comment,
                 boundList.join(", "),
+                " "
+            ];
+
+            rowData.forEach(text => {
+                const cell = row.insertCell();
+                cell.textContent = text;
+            });
+        }
+
+        // function for record data to add input data to tracer table
+        function recordTracerData(event) {
+            event.preventDefault(); // prevent page reload
+
+            // get standard inputs
+            // re-formatting date
+            const rawDate = document.getElementById("current-date").value;
+            if(rawDate) {
+                const [year, month, day] = rawDate.split("-");
+                formattedDate = `${month}/${day}/${year}`;
+            }
+
+            const fhaCase = document.getElementById("fhacase").value;
+            const cname = document.getElementById("cname").value;
+            const address = document.getElementById("address").value;
+            const cphone = document.getElementById("cphone").value;
+            const email = document.getElementById("email").value;
+            const comment = document.getElementById("comment").value;
+            const tname = document.getElementById("tname").value;
+            const tphone = document.getElementById("tphone").value;
+            const docsrec = document.getElementById("docsrec").value;
+
+            // combine tracer name and phone
+            const tracerInfo = [tname, tphone].filter(Boolean).join(" - ");
+
+            // get checked code
+            const selectedCode = [];
+            document.querySelectorAll(".row-checkbox:checked").forEach(checkbox => {
+                const labelText = checkbox.parentElement.nextElementSibling;
+                let code = labelText.firstChild.textContent.trim();
+
+                // if cs3 code is selected, append chosen dropdown selection
+                if(code.startsWith("CS3")) {
+                    const method = labelText.querySelector("select").value;
+                    if(method) code += ` ${method.toUpperCase()}`;
+                }
+
+                selectedCode.push(code);
+            });
+
+            // create table row and populate cells
+            const tableBody = document.querySelector("#tracerTable tbody");
+            const row = tableBody.insertRow();
+            const rowData = [
+                formattedDate,
+                selectedCode.join(", "),
+                fhaCase,
+                cname,
+                address,
+                cphone,
+                email,
+                comment,
+                tracerInfo,
+                docsrec,
                 " "
             ];
 
@@ -382,13 +462,19 @@
 
         // function to reset the form
         function resetForm() {
-            const form = document.getElementById("referralForm");
+            const forms = document.querySelectorAll("#referralForm, #tracerForm");
             const keepID = ["current-date", "repname"];
             const savedValues = {};
 
-            keepID.forEach(id => {savedValues[id] = document.getElementById(id).value;});
-            form.reset();
-            keepID.forEach(id => {document.getElementById(id).value = savedValues[id];});
+            keepID.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) savedValues[id] = el.value;
+            });
+            forms.forEach(form => form.reset())
+            keepID.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) el.value = savedValues[id];
+            });
         }
 
         // function to download table by current date as excel file 
@@ -447,7 +533,8 @@
         }
 
         // button event listeners
-        document.getElementById("referralForm").addEventListener("submit", recordData);
+        document.getElementById("referralForm").addEventListener("submit", recordMasterData);
+        document.getElementById("tracerForm").addEventListener("submit", recordTracerData);
         document.getElementById("reset-btn").addEventListener("click", resetForm);
     </script>
 </html>
