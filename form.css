@@ -1,3 +1,75 @@
+/* LOGIN PAGE CSS */
+body.login-page {
+    display: flex;
+    justify-content: center;
+}
+
+.login-page h2 {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-page label {
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-page input {
+    font-size: 16px;
+}
+
+.toggle-btn {
+  background-color: #dadada;
+  border-radius: 8px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #000000;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  height: 35px;
+  margin: 0;
+  padding: 10px 16px;
+  position: relative;
+  text-align: center;
+  transition: color 100ms;
+  vertical-align: baseline;
+  touch-action: manipulation;
+}
+
+.toggle-btn:hover,
+.toggle-btn:focus {
+  background-color: #cdcdcd;
+}
+
+.login-btn {
+  background-color: #2ea44f;
+  border-radius: 8px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  height: 35px;
+  margin: 0;
+  padding: 10px 16px;
+  position: relative;
+  text-align: center;
+  transition: color 100ms;
+  vertical-align: baseline;
+  touch-action: manipulation;
+}
+
+.login-btn:hover,
+.login-btn:focus {
+  background-color: #278b43;
+}
+
+/* FORM PAGE CSS */
 h3 {
     text-align: center;
     text-decoration: underline;
