@@ -160,14 +160,15 @@
                     <textarea id="docsrec" rows="3" cols="75" placeholder=" "></textarea><br><br>
 
                     <!--adds input data to tracer table-->
-                    <button type="submit" class="record-tracer-btn"> Record Tracer </button>
+                    <button type="submit" class="record-tracer-btn"> Record Tracer </button><br><br> 
+                    <button type="button" class="logout-btn" id="logout-btn"> Log Out </button>
                 </form>
             </div>
 
             <!--DISPLAY TABLES-->
             <div class="tables-container"> 
                 <button type="button" class="masterlist-btn" onclick="switchTable('masterlist')"> Masterlist </button>
-                <button type="button" class="tracer-btn" onclick="switchTable('tracer')"> Tracer </button><br><br> 
+                <button type="button" class="tracer-btn" onclick="switchTable('tracer')"> Tracer </button><br><br>
 
                 <div id="mastertable-container"> 
                     <button type="button" class="daily-btn" onclick="downloadDaily()"> Download Daily </button><br><br>
@@ -637,5 +638,11 @@
         document.getElementById("referralForm").addEventListener("submit", recordMasterData);
         document.getElementById("tracerForm").addEventListener("submit", recordTracerData);
         window.addEventListener("DOMContentLoaded", loadData);
+        // log out of page
+        document.getElementById("logout-btn").addEventListener("click", () => {
+            localStorage.removeItem("authToken");
+            sessionStorage.clear();
+            window.location.href = "login.html";
+        });
     </script>
 </html>

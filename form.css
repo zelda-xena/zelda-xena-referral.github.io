@@ -149,7 +149,7 @@ td:has(.row-checkbox:checked) + td {
 }
 
 .record-btn, .download-btn, .reset-btn, .record-tracer-btn,
-.masterlist-btn, .tracer-btn, .daily-btn, .weekly-btn {
+.masterlist-btn, .tracer-btn, .daily-btn, .weekly-btn, .logout-btn {
     background-color: #dadada;
     border-radius: 8px;
     border-style: none;
@@ -165,6 +165,7 @@ td:has(.row-checkbox:checked) + td {
 
 .record-btn:hover, .record-btn:focus, .download-btn:hover, .download-btn:focus, .reset-btn:hover, .reset-btn:focus,
 .record-tracer-btn:hover, .record-tracer-btn:focus, .masterlist-btn:hover, .masterlist-btn:focus,
-.tracer-btn:hover, .tracer-btn:focus, .daily-btn:hover, .daily-btn:focus, .weekly-btn:hover, .weekly-btn:focus {
+.tracer-btn:hover, .tracer-btn:focus, .daily-btn:hover, .daily-btn:focus, .weekly-btn:hover, .weekly-btn:focus,
+.logout-btn:hover, .logout-btn:focus {
   background-color: #cdcdcd;
 }
