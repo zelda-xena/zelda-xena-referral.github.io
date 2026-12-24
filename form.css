@@ -70,26 +70,26 @@ body.login-page {
 }
 
 /* FORM PAGE CSS */
-h3 {
+.form-page h3 {
     text-align: center;
     text-decoration: underline;
 }
 
-label.required::after {
+.form-page label.required::after {
     content: " *";
     color: red;
 }
 
-label.required:has(+ br + input:not(:placeholder-shown))::after,
-label.required:has(+ br + textarea:not(:placeholder-shown))::after {
+.form-page label.required:has(+ br + input:not(:placeholder-shown))::after,
+.form-page label.required:has(+ br + textarea:not(:placeholder-shown))::after {
     content: "";
 }
 
-.required-star {
+.form-page .required-star {
     color: red;
 }
 
-input:valid + .required-star {
+.form-page input:valid + .required-star {
     display: none;
 }
 
@@ -149,7 +149,7 @@ td:has(.row-checkbox:checked) + td {
 }
 
 .record-btn, .download-btn, .reset-btn, .record-tracer-btn,
-.masterlist-btn, .tracer-btn, .daily-btn, .weekly-btn, .logout-btn {
+.masterlist-btn, .tracer-btn, .daily-btn, .weekly-btn, .logout-btn, .combine-btn {
     background-color: #dadada;
     border-radius: 8px;
     border-style: none;
@@ -166,6 +166,6 @@ td:has(.row-checkbox:checked) + td {
 .record-btn:hover, .record-btn:focus, .download-btn:hover, .download-btn:focus, .reset-btn:hover, .reset-btn:focus,
 .record-tracer-btn:hover, .record-tracer-btn:focus, .masterlist-btn:hover, .masterlist-btn:focus,
 .tracer-btn:hover, .tracer-btn:focus, .daily-btn:hover, .daily-btn:focus, .weekly-btn:hover, .weekly-btn:focus,
-.logout-btn:hover, .logout-btn:focus {
+.logout-btn:hover, .logout-btn:focus, .combine-btn:hover, .combine-btn:focus {
   background-color: #cdcdcd;
 }

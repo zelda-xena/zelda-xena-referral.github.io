@@ -25,7 +25,7 @@
                         <input type="checkbox" id="bound" name="inbound">
                         <label for="bound"> In-Bound </label> 
                         <input type="checkbox" id="bound" name="outbound">
-                        <label for="bound"> Out-Bound </label><br><br>
+                        <label for="bound"> Out-Bound </label>
                     </span>
 
                     <!--CHECKBOX TABLE-->
@@ -161,6 +161,7 @@
 
                     <!--adds input data to tracer table-->
                     <button type="submit" class="record-tracer-btn"> Record Tracer </button><br><br> 
+                    <button type="button" class="combine-btn" id="combine-btn" onclick="document.location='combine.html'"> Combine Files </button>
                     <button type="button" class="logout-btn" id="logout-btn"> Log Out </button>
                 </form>
             </div>
@@ -168,7 +169,8 @@
             <!--DISPLAY TABLES-->
             <div class="tables-container"> 
                 <button type="button" class="masterlist-btn" onclick="switchTable('masterlist')"> Masterlist </button>
-                <button type="button" class="tracer-btn" onclick="switchTable('tracer')"> Tracer </button><br><br>
+                <button type="button" class="tracer-btn" onclick="switchTable('tracer')"> Tracer </button>
+                <button type="button" class="downloadall-btn" onclick="downloadAll()"> Download All </button><br><br>
 
                 <div id="mastertable-container"> 
                     <button type="button" class="daily-btn" onclick="downloadDaily()"> Download Daily </button><br><br>
@@ -486,6 +488,30 @@
                 const el = document.getElementById(id);
                 if(el) el.value = savedValues[id];
             });
+        }
+
+        // function to download the entire selected table
+        function downloadAll() {
+            const tracerContainer = document.getElementById("tracer-container");
+            const isTracerVisible = tracerContainer.style.display !== "none";
+
+            // select table and labels based on active view
+            const tableID = isTracerVisible ? "tracerTable" : "masterlistTable";
+            const sheetName = isTracerVisible ? "Tracer_Data" : "Masterlist_Data";
+            const filePrefix = isTracerVisible ? "TRACER_ALL" : "MASTERLIST_ALL";
+            const table = document.getElementById(tableID);
+            const rowCount = table.querySelectorAll("tbody tr").length;
+
+            // alert is selected table is empty
+            if(rowCount === 0) {
+                alert(`NO RECORDS FOUND IN ${isTracerVisible ? "TRACER" : "MASTERLIST"}`);
+                return;
+            }
+
+            // save selected table as an excel file
+            const wb = XLSX.utils.table_to_book(table, {sheet: sheetName, raw: true});
+            const fileName = `${filePrefix}.xlsx`;
+            XLSX.writeFile(wb, fileName);
         }
 
         // function to download table by current date as excel file 
