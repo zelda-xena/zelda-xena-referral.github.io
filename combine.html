@@ -7,18 +7,19 @@
 
     <body class="combine-page">
         <h2> Select Excel Files to Combine </h2>
-        <input type="file" id="excelFiles" name="excelFiles"><br><br>
-        <button type="button" onclick="combineFiles()"> Combine & Download </button>
+        <h3> HOLD SHIFT TO SELECT MORE THAN ONE FILE </h3>
+        <input type="file" id="excelFiles" name="excelFiles" accept=".xlsx, .xls, .csv" multiple><br><br>
+        <button type="button" class="combine-btn" onclick="combineFiles()"> Combine & Download </button>
         <button type="button" class="combine-btn" id="combine-btn" onclick="document.location='form.html'"> Back to Form </button>
         
     </body>
 
     <script> 
         async function combineFiles() {
-            const input = document.getElementById("excelInput");
+            const input = document.getElementById("excelFiles");
             const files = input.files;
 
-            if(files.length) {
+            if(files.length < 2) {
                 alert("PLEASE SELECT AT LEAST TWO EXCEL FILES");
                 return;
             }
@@ -35,7 +36,7 @@
                 const worksheet = workbook.Sheets[firstSheetName];
 
                 // convert sheet to json array for header alignment
-                const rows = XLSX.utils.book_new();
+                const rows = XLSX.utils.sheet_to_json(worksheet);
                 combineRows = combineRows.concat(rows);
             }
 

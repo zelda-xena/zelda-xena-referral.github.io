@@ -623,6 +623,14 @@
 
         // collects current page data and saves to local storage
         function saveData() {
+            const sortRows = (rows) => rows.sort((a, b) => {
+                const toTime = (str) => {
+                    const [m, d, y] = (str || "").split("/").map(Number);
+                    return (m && d && y) ? new Date(y, m - 1, d).getTime() : -Infinity;
+                };
+                return toTime(b[0]) - toTime(a[0]);
+            });
+
             const getRows = (selector) => {
                 return Array.from(document.querySelectorAll(`${selector} tbody tr`)).map(row => 
                     Array.from(row.cells).map(cell => cell.textContent)
@@ -630,11 +638,12 @@
             };
 
             const data = {
-                masterlist: getRows("#masterlistTable"),
-                tracer: getRows("#tracerTable")
+                masterlist: sortRows(getRows("#masterlistTable")),
+                tracer: sortRows(getRows("#tracerTable"))
             };
 
             localStorage.setItem("hudReferralData", JSON.stringify(data));
+            loadData();
         }
 
         // reads page data and rebuilds on page load
@@ -643,11 +652,21 @@
             if(!savedData) return;
 
             const data = JSON.parse(savedData);
+
+            const sortRows = (rows) => rows.sort((a, b) => {
+                const toTime = (str) => {
+                    const [m, d, y] = (str || "").split("/").map(Number);
+                    return (m && d && y) ? new Date(y, m - 1, d).getTime() : -Infinity;
+                };
+                return toTime(b[0]) - toTime(a[0]);
+            });
+
             const populateTable = (selector, rows) => {
                 const tbody = document.querySelector(`${selector} tbody`);
 
                 tbody.innerHTML = "";
-                (rows || []).forEach(rowData => {
+
+                sortRows(rows || []).forEach(rowData => {
                     const row = tbody.insertRow();
                     rowData.forEach(text => {
                         const cell = row.insertCell();
